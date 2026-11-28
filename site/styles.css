@@ -284,6 +284,12 @@ pre code {
   border-bottom-color: var(--yellow);
 }
 
+/* Same header on every page: mark the one you are on. */
+.site-nav a[aria-current] {
+  color: var(--yellow);
+  border-bottom-color: var(--yellow);
+}
+
 /* ---------- hero ---------- */
 
 .hero {
