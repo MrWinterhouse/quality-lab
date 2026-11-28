@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies and release evidence — John Winterhouse</title>
+<meta name="description" content="Four case studies from a small benefits-eligibility product, each with the risk, the smallest reproduction, root cause, fix and regression, plus the generated release evidence: NOT READY, the open risks and what is still unverified.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span>◇</span> John Winterhouse · quality engineering</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Hire me</a>
+      <a href="../chat.html">Ask me</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="index.html" aria-current="page">Case studies</a>
+      <a href="#evidence">Evidence</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="lab-title">
+    <div class="wrap">
+      <p class="kicker">Case studies · evidence, not pitch</p>
+      <h1 id="lab-title">The case work: four defects, and what a green suite cannot prove</h1>
+      <p class="lede">
+        Four case studies from a small benefits-eligibility product. Same arc each time: the
+        risk, the smallest reproduction, the line that caused it, the fix and the regression
+        that now fails if it returns. All four are seeded defects, so the probes that catch
+        them ship red on purpose. Below the cases is the generated release evidence, including
+        the parts it has not verified.
+      </p>
+      <p class="hero-note">
+        This page is the evidence half of the portfolio, kept off the
+        <a href="../index.html">home page</a> so the hiring pitch and the work history are not
+        buried in case studies. Start there if you want the short version.
+      </p>
+      <p class="hero-cta">
+        <a class="button" href="../index.html#experience">Work history</a>
+        <a class="button button--ghost" href="../chat.html">Ask the assistant</a>
+        <a class="button button--ghost" href="mailto:Jwinterhouse3@gmail.com">Email John</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 · Case studies</p>
+          <h2 id="cases-title">Triage, root cause, fix, regression</h2>
+        </div>
+        <p>
+          <strong>This is the case-study section</strong> — the evidence behind the pitch,
+          not the pitch. Each case is one page: the risk, the smallest reproduction, the line
+          that caused it, and the regression that now fails if it returns. All four are seeded
+          defects, so the probes that catch them ship red on purpose.
+        </p>
+      </div>
+
+      <div class="case-grid">
+        <a class="case" href="tenant-isolation.html">
+          <span class="tag">Case 01 · Authorization</span>
+          <h3>Every agency sees the first agency’s configuration</h3>
+          <p>
+            A module-level cache keys tenant config by nothing at all, and the screening
+            endpoint skips the ownership check that every other read enforces. Agency B reads
+            agency A’s applicants — and its programs, branding and 30-day deadline are
+            replaced by agency A’s 10-day one.
+          </p>
+          <span class="foot"><span>DEFECT-04 · DEFECT-05</span><span>Read →</span></span>
+        </a>
+
+        <a class="case" href="vendor-idempotency.html">
+          <span class="tag">Case 02 · Async integration</span>
+          <h3>One application, two income verifications</h3>
+          <p>
+            The retry loop builds its idempotency key from the attempt number. A vendor that
+            processes the request and then times out produces a second, undeduplicated record
+            on retry — while the timeline shows a single, clean success.
+          </p>
+          <span class="foot"><span>DEFECT-07</span><span>Read →</span></span>
+        </a>
+
+        <a class="case" href="assistant-guardrails.html">
+          <span class="tag">Case 03 · AI behavior</span>
+          <h3>The guardrail ran, found three violations, and shipped them</h3>
+          <p>
+            The vulnerable prompt discloses its own instructions, guarantees Medicaid
+            eligibility and invents $973 a month. The guardrail evaluator flagged all three —
+            the response path only enforces it on the newer prompt version, which agency A
+            does not use.
+          </p>
+          <span class="foot"><span>DEFECT-11</span><span>Read →</span></span>
+        </a>
+
+        <a class="case" href="income-annualization.html">
+          <span class="tag">Case 04 · Rules and differential testing</span>
+          <h3>A family of four is told it qualifies. It doesn’t.</h3>
+          <p>
+            Biweekly pay is annualized over 24 periods instead of 26, and the Alaska/Hawaii
+            poverty multipliers are declared and then ignored. Two silent wrong answers in
+            opposite directions, found by comparing the API to an independently written oracle.
+          </p>
+          <span class="foot"><span>DEFECT-01 · -02 · -13</span><span>Read →</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="green-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 · What green proves</p>
+          <h2 id="green-title">The suite passes. Here is what that is worth.</h2>
+        </div>
+        <p>
+          Every portfolio shows passing tests; almost none shows the boundary of the claim.
+          Both columns come from the same run — the right-hand one is what I would put in front
+          of a release owner.
+        </p>
+      </div>
+
+      <div class="cols-2">
+        <div class="table-wrap" tabindex="0">
+          <table>
+            <caption>Verified on the last run</caption>
+            <thead>
+              <tr><th scope="col">Area</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>API rules and applications</td><td class="pass" data-figure="suite.API rules and applications">15 pass</td></tr>
+              <tr><td>Security baseline</td><td class="pass" data-figure="suite.Security baseline">9 pass</td></tr>
+              <tr><td>Provider contract</td><td class="pass" data-figure="suite.Contract (provider)">10 pass</td></tr>
+              <tr><td>Integration and async workflow</td><td class="pass" data-figure="suite.Integration and async">8 pass</td></tr>
+              <tr><td>Eval harness</td><td class="pass" data-figure="suite.Eval harness">2 pass</td></tr>
+              <tr><td>End-to-end, Chromium</td><td class="pass" data-figure="suite.End-to-end (Chromium)">9 pass</td></tr>
+              <tr><td>Hardened prompt evals</td><td class="pass" data-figure="eval.hardened">13 / 13</td></tr>
+              <tr><td>Load smoke, c=8</td><td class="pass" data-figure="load.summary">p95 51 ms, 0 err</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <table>
+            <caption>Still unverified — and stated as such</caption>
+            <tbody>
+              <tr><td>Cross-tenant reads and config isolation</td><td class="num">open</td></tr>
+              <tr><td>Idempotency under vendor timeout</td><td class="num">open</td></tr>
+              <tr><td>Injection resistance on the shipping prompt</td><td class="num">open</td></tr>
+              <tr><td>Income annualization and AK/HI guidelines</td><td class="num">open</td></tr>
+              <tr><td>PII masking in responses and events</td><td class="num">open</td></tr>
+              <tr><td>Webhook replay protection</td><td class="num">open</td></tr>
+              <tr><td>Screen-reader journeys beyond automation</td><td class="num">gap</td></tr>
+              <tr><td>Peak traffic, real vendor, schema drift</td><td class="num">gap</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.88rem;color:var(--ink-soft)">
+            Gaps are tracked in <code>quality/known-gaps.json</code> and printed in every
+            generated report. A report that cannot say “not verified” is a status page, not a
+            quality signal.
+          </p>
+        </div>
+      </div>
+
+      <div class="verdict-row">
+        <aside class="verdict" aria-labelledby="verdict-title">
+          <span class="label" id="verdict-title">Release decision · <span data-figure="date">2026-11-16</span></span>
+          <p class="decision" data-figure="decision">NOT READY</p>
+          <p class="sub">Blocked on five items, each with a concrete failure attached.</p>
+          <ul>
+            <li><span>Open critical / high risks</span> <b data-figure="risk.open">5</b></li>
+            <li><span>Shipping prompt eval</span> <b data-figure="eval.shipping">10 / 13</b></li>
+            <li><span>Required behaviors unverified</span> <b data-figure="probes.failed">15</b></li>
+            <li><span>Baseline checks</span> <b><span data-figure="baseline.total">44</span> pass</b></li>
+            <li><span>Browser journeys</span> <b><span data-figure="e2e.passed">12</span> pass × 3</b></li>
+          </ul>
+          <p class="note">
+            A green suite would not have caught any of these. That is the point of the report.
+            <a href="../reports/quality-report.html">Read the generated report →</a>
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 · The system</p>
+          <h2 id="what-title">A product worth testing, not a to-do list worth automating</h2>
+        </div>
+        <p>
+          Most QA portfolios automate a demo shop. This one starts with what makes quality
+          engineering hard: rules that decide healthcare, a vendor that fails after doing the
+          work, two agencies that must never see each other’s applicants, and a model nobody
+          can fully predict.
+        </p>
+      </div>
+
+      <div class="cols-2">
+        <div>
+          <h3>The product</h3>
+          <ul class="hiring-list">
+            <li><strong>Two tenant agencies, one service.</strong> Applicants screen a household against Medicaid, SNAP, WIC and CHIP, apply, upload documents, and wait for an asynchronously verified income check.</li>
+            <li><strong>Caseworker and assistant.</strong> A caseworker reviews and decides; an in-house assistant answers policy questions.</li>
+            <li><strong>Offline and reproducible.</strong> Node’s standard library, an in-memory store, no accounts, no API keys, no cloud spend — every claim here rebuilds from a clean checkout with <code>npm install</code> and one command.</li>
+          </ul>
+        </div>
+        <div>
+          <table>
+            <caption>What exists alongside the product</caption>
+            <tbody>
+              <tr><td>API, security, contract, integration</td><td class="num"><span data-figure="baseline.total">44</span> checks</td></tr>
+              <tr><td>End-to-end journeys, 3 browsers</td><td class="num"><span data-figure="e2e.passed">12</span> × 3</td></tr>
+              <tr><td>Accessibility scans (axe)</td><td class="num">1 suite</td></tr>
+              <tr><td>Assistant evals, 2 prompt versions</td><td class="num"><span data-figure="eval.cases">13</span> cases</td></tr>
+              <tr><td>Hiring assistant, golden dataset</td><td class="num"><span data-figure="chatbot.cases">73</span> cases</td></tr>
+              <tr><td>Independent Python rules oracle</td><td class="num">1 impl.</td></tr>
+              <tr><td>Load smoke with p95 budget</td><td class="num"><span data-figure="load.requests">120</span> req</td></tr>
+              <tr><td>Defect probes (red by design)</td><td class="num"><span data-figure="probes.failed">15</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04 · Evidence</p>
+          <h2 id="evidence-title">Generated by CI on every push</h2>
+        </div>
+        <p>
+          Assembled by the Pages workflow from the artifacts of the run that published this
+          page. Not screenshots: the reports, traces and JSON are the actual outputs, and the
+          commit that produced them is in the Actions log.
+        </p>
+      </div>
+
+      <p class="site-checks">
+        This site is checked by the same pipeline that publishes it:
+        <b data-figure="site.pages">7</b> pages scanned at 1280 px and 360 px wide,
+        <b data-figure="site.axe">0</b> axe violations (WCAG 2.1 A/AA) across both widths,
+        <b data-figure="site.html">0</b> HTML structure problems.
+      </p>
+
+      <ul class="reports">
+        <li>
+          <a href="../reports/chatbot-eval.html">
+            <span class="name">chatbot-eval.html</span>
+            <span class="desc">The hiring assistant's golden dataset, case by case: routing, required facts, forbidden content, citations and refusals.</span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="../reports/quality-report.html">
+            <span class="name">quality-report.html</span>
+            <span class="desc">The release decision: verified, not verified, open risks, and what would change the answer. Raw markdown sits beside it.</span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="../reports/playwright/">
+            <span class="name">playwright/</span>
+            <span class="desc">HTML report from the browser journeys, with traces and screenshots retained on failure.</span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="../reports/junit-baseline.xml">
+            <span class="name">junit-baseline.xml</span>
+            <span class="desc">JUnit output for the API, security, contract and integration suites.</span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="../reports/junit-probes.xml">
+            <span class="name">junit-probes.xml</span>
+            <span class="desc">The fifteen defect probes, failing by design until each defect is fixed.</span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="../reports/evals.json">
+            <span class="name">evals.json</span>
+            <span class="desc">Per-case assistant eval results for the shipping and hardened prompt versions.</span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="../reports/load.json">
+            <span class="name">load.json</span>
+            <span class="desc">Load smoke: 120 requests at concurrency 8, p95 against the budget, error rate.</span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="../reports/site-a11y.html">
+            <span class="name">site-a11y.html</span>
+            <span class="desc">Accessibility and HTML checks for this portfolio: axe WCAG 2.1 A/AA plus structure rules, run on every page.</span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/MrWinterhouse/quality-lab/actions">
+            <span class="name">Actions runs</span>
+            <span class="desc">Full CI history; the release-readiness job records the open defects in its job summary instead of failing the build.</span>
+            <span class="go">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:Jwinterhouse3@gmail.com">Jwinterhouse3@gmail.com</a></li>
+          <li><a href="https://github.com/MrWinterhouse">github.com/MrWinterhouse</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hire</h2>
+        <ul>
+          <li><a href="../index.html">Home page and work history</a></li>
+          <li><a href="../chat.html">Ask the assistant</a></li>
+          <li><a href="../index.html#approach">Approach</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Note</h2>
+        <p>
+          Synthetic data only. The product is a teaching fixture, not legal, policy or benefits
+          advice, and the app itself is deliberately not deployed — it contains the defects
+          described here.
+        </p>
+      </div>
+    </div>
+    <p class="colophon">
+      Static pages, no tracking, no cookies. Reports regenerate from CI on every push to main.
+    </p>
+  </div>
+</footer>
+</body>
+</html>

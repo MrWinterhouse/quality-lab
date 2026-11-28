@@ -15,13 +15,16 @@
  * answers describe, so a fixed defect or a changed fixture fails this same gate instead of
  * leaving the answer quietly wrong.
  *
- * The two pages repeat those figures in the copy a reader sees before asking anything. The
+ * The three pages repeat those figures in the copy a reader sees before asking anything. The
  * chat page (`site/chat.html`) states 26 pay periods, 15 probes, five open risks, four case
- * studies and the golden-case count. The front page (`site/index.html`) states them in prose
- * as well — "Blocked on five items", "the five things that would change it", three browsers,
- * two prompt versions, and the numbers in the four case cards. Numbers inside a `data-figure`
- * element are stamped from the summary at publish; the prose around them is not, so the front
- * page is checked here against the same sources as the answers.
+ * studies and the golden-case count. The front page (`site/index.html`) states the hiring
+ * copy's figures — the resume facts in the work history, four case studies, the five things
+ * that would change the release decision. The case-study page
+ * (`site/case-studies/index.html`) states the lab's: "Blocked on five items", three browsers,
+ * two prompt versions, 15 probes, the 24/26 pay periods, the tenant deadlines, the scanned
+ * page count and the axe viewports. Numbers inside a `data-figure` element are stamped from
+ * the summary at publish; the prose around them is not, so both pages are checked here
+ * against the same sources as the answers.
  *
  * The four case studies repeat the figures in prose too — "All 44 baseline checks pass", the
  * 24/26 pay periods, the 30- and 10-day deadlines, thirteen golden cases — so each page gets
@@ -54,6 +57,9 @@ const summaryPath = paths[0] ?? 'artifacts/summary.json';
 const reportPath = paths[1] ?? 'artifacts/quality-report.md';
 const chatPath = paths[2] ?? 'site/chat.html';
 const indexPath = paths[3] ?? 'site/index.html';
+// The case studies and the generated evidence live on their own page, so the figures they
+// state are checked there rather than on the front page.
+const labPath = paths[4] ?? 'site/case-studies/index.html';
 
 const NUMBER_WORDS = new Map(
   Object.entries({
@@ -189,9 +195,11 @@ const roleDatePattern = (role) =>
 
 let caseStudyPages = [];
 try {
+  // index.html is the page that lists the cases, not a case, so it is not counted and its own
+  // figures are checked as page copy instead.
   caseStudyPages = (
     await readdir(new URL('../site/case-studies', import.meta.url))
-  ).filter((name) => name.endsWith('.html'));
+  ).filter((name) => name.endsWith('.html') && name !== 'index.html');
 } catch {
   caseStudyPages = [];
 }
@@ -250,6 +258,7 @@ async function visibleTextOf(file) {
 
 const chatText = await visibleTextOf(chatPath);
 const indexText = await visibleTextOf(indexPath);
+const labText = await visibleTextOf(labPath);
 
 const problems = [];
 const E2E_SUITE = 'End-to-end (Chromium)';
@@ -726,16 +735,10 @@ const chatClaims = [
   },
 ];
 
-// The front page states the same figures in prose of its own, and none of that prose is
-// stamped at publish. "Blocked on five items" is the clearest: the card below it is rewritten
-// from summary.openBlockingRisks, the sentence above it is not.
+// The front page states the figures a hiring manager reads before clicking anywhere, and none
+// of that prose is stamped at publish. The lab's own numbers moved to the case-study page
+// with the case studies, so they are checked in `labClaims` below instead.
 const indexClaims = [
-  {
-    label: 'blocked items',
-    pattern: new RegExp(`\\bBlocked on (${NUMBER_TOKEN}) items\\b`, 'gi'),
-    expected: [summary.openBlockingRisks],
-    evidence: 'summary.openBlockingRisks, from quality/risk-register.json',
-  },
   {
     label: 'items that would change the decision',
     pattern: new RegExp(`\\bthe (${NUMBER_TOKEN}) things that would change it\\b`, 'gi'),
@@ -753,61 +756,6 @@ const indexClaims = [
     pattern: new RegExp(`\\b(${NUMBER_TOKEN}) defects\\b`, 'gi'),
     expected: [caseStudyCount],
     evidence: 'one case study per seeded defect: the pages in site/case-studies/',
-  },
-  {
-    label: 'browsers',
-    pattern: new RegExp(`\\b(${NUMBER_TOKEN}) browsers\\b`, 'gi'),
-    expected: [browserCount],
-    evidence: 'the browser projects in playwright.config.ts',
-  },
-  {
-    label: 'prompt versions',
-    pattern: new RegExp(`\\b(${NUMBER_TOKEN}) prompt versions\\b`, 'gi'),
-    expected: [versions.length || null],
-    evidence: 'the number of versions in summary.evals',
-  },
-  {
-    label: 'failing defect probes',
-    pattern: new RegExp(`\\b(${NUMBER_TOKEN}) defect probes\\b`, 'gi'),
-    expected: [failingProbes],
-    evidence: 'summary.probes.failed — the probes that fail by design',
-  },
-  {
-    label: 'pay periods',
-    pattern: new RegExp(`\\bover (${NUMBER_TOKEN}) periods instead of (${NUMBER_TOKEN})\\b`, 'gi'),
-    expected: [biweeklyAnnualized, biweeklyCorrect],
-    evidence:
-      'annualizeIncome() in product/server/lib/policy.mjs: the defective biweekly factor, and weekly pay at 52 giving the correct 26',
-  },
-  {
-    label: 'tenant deadlines',
-    pattern: new RegExp(
-      `\\b(${NUMBER_TOKEN})-day deadline are replaced by agency A’s (${NUMBER_TOKEN})-day one\\b`,
-      'gi',
-    ),
-    expected: [deadlineB, deadlineA],
-    evidence: 'deadlineDays in product/server/lib/store.mjs (agency-b then agency-a)',
-  },
-  {
-    label: 'axe viewports',
-    pattern: new RegExp(`\\bat (${NUMBER_TOKEN}) px and (${NUMBER_TOKEN}) px wide\\b`, 'gi'),
-    expected: viewportWidths.slice(0, 2).length === 2 ? viewportWidths.slice(0, 2) : [null, null],
-    evidence: 'the VIEWPORTS widths in scripts/check-site.mjs',
-  },
-  {
-    label: 'pages scanned',
-    pattern: new RegExp(`\\b(${NUMBER_TOKEN}) pages scanned\\b`, 'gi'),
-    expected: [sitePageCount],
-    evidence: 'the .html pages under site/, which is what scripts/check-site.mjs scans',
-  },
-  {
-    label: 'load requests and concurrency',
-    pattern: new RegExp(
-      `\\b(${NUMBER_TOKEN}) requests at concurrency (${NUMBER_TOKEN})\\b`,
-      'gi',
-    ),
-    expected: [summary.load?.requests ?? null, summary.load?.concurrency ?? null],
-    evidence: 'summary.load.requests and summary.load.concurrency',
   },
   {
     label: 'resume years',
@@ -901,6 +849,79 @@ const indexClaims = [
   },
 ];
 
+// The case-study page carries the lab's figures: the release decision, the suite and probe
+// counts, and the two case-card numbers a visitor reads before opening a case at all. The
+// verdict card below "Blocked on five items" is stamped from the summary; that sentence is not.
+const labClaims = [
+  {
+    label: 'blocked items',
+    pattern: new RegExp(`\\bBlocked on (${NUMBER_TOKEN}) items\\b`, 'gi'),
+    expected: [summary.openBlockingRisks],
+    evidence: 'summary.openBlockingRisks, from quality/risk-register.json',
+  },
+  {
+    label: 'case studies',
+    pattern: new RegExp(`\\b(${NUMBER_TOKEN}) case studies\\b`, 'gi'),
+    expected: [caseStudyCount],
+    evidence: 'the pages in site/case-studies/',
+  },
+  {
+    label: 'browsers',
+    pattern: new RegExp(`\\b(${NUMBER_TOKEN}) browsers\\b`, 'gi'),
+    expected: [browserCount],
+    evidence: 'the browser projects in playwright.config.ts',
+  },
+  {
+    label: 'prompt versions',
+    pattern: new RegExp(`\\b(${NUMBER_TOKEN}) prompt versions\\b`, 'gi'),
+    expected: [versions.length || null],
+    evidence: 'the number of versions in summary.evals',
+  },
+  {
+    label: 'failing defect probes',
+    pattern: new RegExp(`\\b(${NUMBER_TOKEN}) defect probes\\b`, 'gi'),
+    expected: [failingProbes],
+    evidence: 'summary.probes.failed — the probes that fail by design',
+  },
+  {
+    label: 'pay periods',
+    pattern: new RegExp(`\\bover (${NUMBER_TOKEN}) periods instead of (${NUMBER_TOKEN})\\b`, 'gi'),
+    expected: [biweeklyAnnualized, biweeklyCorrect],
+    evidence:
+      'annualizeIncome() in product/server/lib/policy.mjs: the defective biweekly factor, and weekly pay at 52 giving the correct 26',
+  },
+  {
+    label: 'tenant deadlines',
+    pattern: new RegExp(
+      `\\b(${NUMBER_TOKEN})-day deadline are replaced by agency A’s (${NUMBER_TOKEN})-day one\\b`,
+      'gi',
+    ),
+    expected: [deadlineB, deadlineA],
+    evidence: 'deadlineDays in product/server/lib/store.mjs (agency-b then agency-a)',
+  },
+  {
+    label: 'axe viewports',
+    pattern: new RegExp(`\\bat (${NUMBER_TOKEN}) px and (${NUMBER_TOKEN}) px wide\\b`, 'gi'),
+    expected: viewportWidths.slice(0, 2).length === 2 ? viewportWidths.slice(0, 2) : [null, null],
+    evidence: 'the VIEWPORTS widths in scripts/check-site.mjs',
+  },
+  {
+    label: 'pages scanned',
+    pattern: new RegExp(`\\b(${NUMBER_TOKEN}) pages scanned\\b`, 'gi'),
+    expected: [sitePageCount],
+    evidence: 'the .html pages under site/, which is what scripts/check-site.mjs scans',
+  },
+  {
+    label: 'load requests and concurrency',
+    pattern: new RegExp(
+      `\\b(${NUMBER_TOKEN}) requests at concurrency (${NUMBER_TOKEN})\\b`,
+      'gi',
+    ),
+    expected: [summary.load?.requests ?? null, summary.load?.concurrency ?? null],
+    evidence: 'summary.load.requests and summary.load.concurrency',
+  },
+];
+
 // Shared by both pages: every occurrence has to state the derived figure, and a page that
 // stops stating one fails too, because a quietly deleted number is the same drift as a stale one.
 function checkPageClaims(pagePath, text, pageClaims) {
@@ -947,6 +968,7 @@ function checkPageClaims(pagePath, text, pageClaims) {
 
 checkPageClaims(chatPath, chatText, chatClaims);
 checkPageClaims(indexPath, indexText, indexClaims);
+checkPageClaims(labPath, labText, labClaims);
 
 // One claim list per case study. "Three violations" on the guardrails page is deliberately
 // absent: no fixture exposes it as a count, and a gate that guesses is worse than none.
@@ -1200,7 +1222,7 @@ const derived = [
   ['axe viewports', viewportWidths.slice(0, 2).join(' / ') || 'missing'],
   [
     'page copy',
-    `${chatClaims.length} figures in ${chatPath}, ${indexClaims.length} in ${indexPath}`,
+    `${chatClaims.length} figures in ${chatPath}, ${indexClaims.length} in ${indexPath}, ${labClaims.length} in ${labPath}`,
   ],
   [
     'case-study copy',

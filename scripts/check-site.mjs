@@ -162,12 +162,13 @@ function checkMarkup(html) {
 
 // Report links are assembled by the publish job from CI artifacts, so they do not exist in
 // a plain checkout. There they are counted and disclosed; with --strict, which the publish
-// job runs over the built site, a missing target is a failure.
-const REPORT_PREFIX = 'reports/';
-
+// job runs over the built site, a missing target is a failure. Any link that resolves into
+// reports/ counts, wherever the page that makes it sits, so the case-study page's `../reports/`
+// links are disclosed rather than reported broken.
 const lineOf = (html, index) => html.slice(0, index).split('\n').length;
 
-function checkLinks(html, file, strict) {
+function checkLinks(html, file, strict, siteRoot) {
+  const reportsDir = path.resolve(siteRoot, 'reports');
   const problems = [];
   let deferred = 0;
 
@@ -191,7 +192,7 @@ function checkLinks(html, file, strict) {
     const target = path.resolve(path.dirname(file), relative);
     if (existsSync(target) || existsSync(path.join(target, 'index.html'))) continue;
 
-    if (!strict && ref.startsWith(REPORT_PREFIX)) {
+    if (!strict && (target === reportsDir || target.startsWith(reportsDir + path.sep))) {
       deferred += 1;
       continue;
     }
@@ -234,7 +235,8 @@ async function htmlFiles(dir, root, includeReports) {
   return files.sort();
 }
 
-const pages = await htmlFiles(siteDir, path.resolve(siteDir), scanReports);
+const siteRoot = path.resolve(siteDir);
+const pages = await htmlFiles(siteDir, siteRoot, scanReports);
 
 // Loaded here rather than at the top of the file: the publish job runs the strict link check
 // from a bare checkout with no node_modules, and only the axe pass needs these packages.
@@ -260,7 +262,7 @@ const results = [];
 
 for (const file of pages) {
   const source = await readFile(file, 'utf8');
-  const links = checkLinks(source, file, strict);
+  const links = checkLinks(source, file, strict, siteRoot);
   const markupProblems = checkMarkup(source);
   const htmlProblems = [...markupProblems, ...links.problems.map((problem) => problem.message)];
 

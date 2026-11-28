@@ -1,6 +1,6 @@
 # Benefits Eligibility Quality Lab
 
-**Live portfolio:** <https://mrwinterhouse.github.io/quality-lab/> — built from `site/` and published by the `quality` workflow on every push to `main`. Preview it locally by opening `site/index.html` (or `npx --yes serve site`); report links resolve only in the published build.
+**Live portfolio:** <https://mrwinterhouse.github.io/quality-lab/> — built from `site/` and published by the `quality` workflow on every push to `main`. Preview it locally with `npm run preview`, which assembles the published tree (reports included); opening `site/index.html` directly shows the pages but not the report links.
 
 A small, deliberately imperfect **public-benefits eligibility product** plus the test
 infrastructure around it: rules that must be correct, vendors that fail after doing the
@@ -223,7 +223,7 @@ in memory and deliberately contains security defects for practice.
 | `npm run test:flaky` | The deliberately flaky test |
 | `npm run report` | `artifacts/quality-report.md` + `summary.json` |
 | `npm run test:chatbot` | Hiring assistant golden dataset against `site/chat/engine.js`; `--write-coverage` regenerates `site/chat/coverage.json`, and a stale copy fails the run |
-| `npm run check:chatbot-figures` | Fails when a figure in `site/chat/knowledge.json` or in the `site/chat.html` and `site/index.html` copy, or in the case-study prose, disagrees with the generated summary, the report, or the fixtures behind the case-study answers: `policy.mjs` pay periods, tenant deadlines, the case-study pages, the axe viewports (needs `npm run report` first; CI runs it `--strict` on every pull request and again before publishing) |
+| `npm run check:chatbot-figures` | Fails when a figure in `site/chat/knowledge.json` or in the `site/chat.html`, `site/index.html` and `site/case-studies/index.html` copy, or in the case-study prose, disagrees with the generated summary, the report, or the fixtures behind the case-study answers: `policy.mjs` pay periods, tenant deadlines, the case-study pages, the axe viewports (needs `npm run report` first; CI runs it `--strict` on every pull request and again before publishing) |
 | `npm run check:chatbot-routing` | Fails when a backlog phrasing routes to a different entry than the one that answers it, when a salary, availability or work-authorization row is answered instead of refused, or when a broad keyword ("worked in", "which job", "view") catches a question it was not written for. Runs in the `chatbot-evals` job on every push and pull request |
 | `npm run check:site` | Accessibility (axe WCAG 2.1 A/AA) and HTML structure checks for `site/` |
 | `npm run verify:baseline` | Typecheck + baseline + Chromium E2E + hardened evals |
