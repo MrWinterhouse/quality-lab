@@ -28,48 +28,17 @@
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">John Winterhouse · quality engineer · for hire</p>
-        <h1 id="hero-title">You should hire <em>John Winterhouse</em>.</h1>
-        <p class="lede">
-          I break software on purpose, so other people do not break it by accident.
-          9+ years of it, in health care, benefits, fundraising and games.
-        </p>
-        <p class="hero-note">
-          Want the proof? <a href="case-studies/index.html">Four case studies</a> show
-          four defects I found and fixed.
-        </p>
-        <p class="hero-cta">
-          <a class="button" href="chat.html">Ask me a question →</a>
-          <a class="button button--ghost" href="#experience">See my jobs</a>
-          <a class="button button--ghost" href="mailto:Jwinterhouse3@gmail.com">Email John</a>
-        </p>
-      </div>
-
-      <aside class="hero-chat" aria-labelledby="hero-chat-title">
-        <p class="kicker">Ask me</p>
-        <h2 id="hero-chat-title">Ask why you should hire me</h2>
-        <form class="hero-chat-form" id="hero-chat-form">
-          <label class="chat-label" for="hero-chat-input">Your question</label>
-          <div class="chat-row">
-            <input class="chat-input" id="hero-chat-input" name="question" type="text" autocomplete="off" required disabled>
-            <button class="chat-ask" type="submit" disabled>Ask</button>
-          </div>
-        </form>
-        <ul class="hero-chat-chips" aria-label="Suggested questions">
-          <li><button class="chat-suggestion" type="button" disabled>Why should we hire you?</button></li>
-          <li><button class="chat-suggestion" type="button" disabled>What is not verified?</button></li>
-          <li><button class="chat-suggestion" type="button" disabled>What would you do in your first 90 days?</button></li>
-        </ul>
-        <div class="hero-chat-log" id="hero-chat-log" role="log" aria-live="polite" aria-label="Assistant answers">
-          <p class="hero-chat-a">Ask about the jobs, the bugs, or what is still unproven.</p>
-        </div>
-        <noscript>
-          <p class="hero-chat-foot"><a href="chat.html">Open the assistant</a> to ask these questions.</p>
-        </noscript>
-        <p class="hero-chat-foot"><a href="chat.html">Open the full assistant →</a></p>
-      </aside>
+    <div class="wrap">
+      <p class="kicker">John Winterhouse · quality engineer · for hire</p>
+      <h1 id="hero-title">You should hire <em>John Winterhouse</em>.</h1>
+      <p class="lede">
+        I break software on purpose, so other people do not break it by accident.
+        9+ years of it, in health care, benefits, fundraising and games.
+      </p>
+      <p class="hero-cta">
+        <a class="button" href="chat.html">Ask me a question →</a>
+        <a class="button button--ghost" href="mailto:Jwinterhouse3@gmail.com">Email John</a>
+      </p>
     </div>
   </section>
 
@@ -87,7 +56,7 @@
         <div>
           <dt>I find real bugs</dt>
           <dd>
-            Four case studies, each one a bug I found, fixed, and wrote a test for.
+            Four case studies, four defects. Each one found, fixed, and covered by a test.
           </dd>
         </div>
         <div>
@@ -225,33 +194,14 @@
 
 <footer class="site-footer" id="contact">
   <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="mailto:Jwinterhouse3@gmail.com">Jwinterhouse3@gmail.com</a></li>
-          <li><a href="https://github.com/MrWinterhouse">github.com/MrWinterhouse</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Elsewhere</h2>
-        <ul>
-          <li><a href="case-studies/index.html">Four case studies</a></li>
-          <li><a href="reports/quality-report.html">Latest quality report</a></li>
-          <li><a href="https://github.com/MrWinterhouse/quality-lab">Source code</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Note</h2>
-        <p>Fake data only. The app is a teaching example, not benefits advice.</p>
-      </div>
-    </div>
-    <p class="colophon">
-      Static pages. No tracking, no cookies.
+    <h2>Contact</h2>
+    <p class="footer-links">
+      <a href="mailto:Jwinterhouse3@gmail.com">Email</a> ·
+      <a href="https://github.com/MrWinterhouse">GitHub</a> ·
+      <a href="https://github.com/MrWinterhouse/quality-lab">Source code</a>
     </p>
+    <p class="footer-note">Fake data only. No tracking, no cookies.</p>
   </div>
 </footer>
-
-<script type="module" src="chat/embed.js"></script>
 </body>
 </html>

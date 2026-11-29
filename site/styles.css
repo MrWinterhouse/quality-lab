@@ -22,7 +22,7 @@
   --mono: "Courier New", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --serif: var(--mono);
   --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-  --measure: 68rem;
+  --measure: 54rem;
 }
 
 *,
@@ -293,13 +293,15 @@ pre code {
 /* ---------- hero ---------- */
 
 .hero {
-  padding: 3.5rem 0 2.5rem;
+  padding: 3rem 0 2rem;
 }
 
+/* One column everywhere: nothing sits beside anything else, so the eye goes
+   straight down the page instead of scanning left and right. */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 2.5rem 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
   align-items: start;
 }
 
@@ -430,16 +432,16 @@ pre code {
 /* ---------- sections ---------- */
 
 section {
-  padding: 3rem 0;
+  padding: 2.25rem 0;
   border-top: 4px solid var(--line);
 }
 
 .section-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
-  gap: 1rem 3.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
   align-items: start;
-  margin-bottom: 2.6rem;
+  margin-bottom: 1.75rem;
 }
 
 .section-head h2 {
@@ -458,8 +460,8 @@ section {
 
 .cols-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 2.5rem 3.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
 }
 
 /* Separate the column's blocks so a heading always starts a new idea. */
@@ -656,14 +658,14 @@ td.pass {
 
 .principles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.75rem 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
   margin: 0;
 }
 
 .principles div {
-  border-top: 6px solid var(--line);
-  padding-top: 0.9rem;
+  border-top: 4px solid var(--line);
+  padding-top: 0.75rem;
 }
 
 .principles dt {
@@ -824,6 +826,20 @@ td.pass {
   background-color: var(--paper-2);
   background-image: radial-gradient(rgba(255, 211, 78, 0.09) 1px, transparent 1px);
   background-size: 6px 6px;
+}
+
+.footer-links {
+  margin: 0 0 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-faint);
+  max-width: 40ch;
 }
 
 .footer-grid {
