@@ -30,9 +30,8 @@
     <p class="kicker">Case study 02 · Async integration · <a href="index.html">back to all</a></p>
     <h1>One application, two income verifications</h1>
     <p class="lede">
-      The vendor processes the request, then times out. The retry loop asks again with a new
-      idempotency key, so the vendor records a second verification — and the application
-      timeline reports a single, clean success.
+      The vendor does the work, then times out. The retry asks again with a new key, so the
+      vendor records it twice — while the timeline shows one clean success.
     </p>
 
     <dl class="summary">

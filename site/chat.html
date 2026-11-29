@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask why I should be hired — hiring assistant | Quality engineering portfolio</title>
-<meta name="description" content="A hiring assistant that answers from a closed knowledge base about the benefits-eligibility quality lab, with a golden dataset and a published evaluation report.">
+<meta name="description" content="Ask about the jobs, the bugs and the gaps. Every answer comes from this site and shows the test that checks it.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,12 +28,11 @@
 
   <section class="chat-page" aria-labelledby="chat-title">
     <div class="wrap">
-      <p class="kicker">Hiring assistant · closed knowledge base</p>
+      <p class="kicker">Ask anything</p>
       <h1 id="chat-title">Ask why I should be hired</h1>
       <p class="lede">
-        Ask about the defects, the test strategy, or what the evidence does not cover.
-        Every answer is drawn from this portfolio, names its sources, and lists the golden
-        cases that assert it — so the answer and the test for it sit in the same message.
+        Ask about my jobs, the bugs I found, or what I have not proven yet. Every answer
+        comes from this site and shows the test that checks it.
       </p>
 
       <div class="chat">
@@ -41,7 +40,7 @@
         <ol class="chat-log" id="chat-log" aria-labelledby="chat-log-label" aria-live="polite" aria-relevant="additions">
           <li class="chat-msg chat-msg--assistant">
             <span class="chat-who">Assistant</span>
-            <p class="chat-text">Loading the knowledge base…</p>
+            <p class="chat-text">Loading the answers…</p>
           </li>
         </ol>
 
@@ -54,7 +53,7 @@
         </form>
 
         <div class="chat-suggestions">
-          <p class="kicker" id="suggest-label">Suggested questions</p>
+          <p class="kicker" id="suggest-label">Try one of these</p>
           <ul class="chat-chips" aria-labelledby="suggest-label">
             <li><button type="button" class="chat-suggestion" disabled>Why should we hire you?</button></li>
             <li><button type="button" class="chat-suggestion" disabled>How do you test an AI assistant?</button></li>
@@ -66,16 +65,15 @@
         </div>
 
         <p class="chat-meta">
-          <span>No model call, no API key, nothing you type leaves the page.</span>
-          <button type="button" class="chat-clear" id="chat-clear" disabled>Clear conversation</button>
+          <span>Nothing you type leaves this page. No model, no API key.</span>
+          <button type="button" class="chat-clear" id="chat-clear" disabled>Clear</button>
         </p>
       </div>
 
       <noscript>
         <p class="chat-noscript">
           The assistant needs JavaScript. The same answers are in the
-          <a href="case-studies/index.html">four case studies</a>, and the testing approach is
-          described below.
+          <a href="case-studies/index.html">four case studies</a>.
         </p>
       </noscript>
     </div>
@@ -85,69 +83,50 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">02 · Evidence</p>
-          <h2 id="how-title">How this chatbot is tested</h2>
+          <p class="kicker">Is it making this up?</p>
+          <h2 id="how-title">How this assistant is tested</h2>
         </div>
-        <p>
-          A chatbot that answers questions about its own quality work should be the easiest
-          thing on the site to audit. It is the same pattern as the product assistant: a
-          golden dataset, programmatic assertions, and a gate that fails the build rather
-          than describing the failure afterwards.
-        </p>
+        <p>Short answer: it is checked by a test for each answer.</p>
       </div>
 
       <p class="site-checks">
-        Latest run: <b data-figure="chatbot.cases">73</b> golden cases,
+        Last run: <b data-figure="chatbot.cases">73</b> golden cases,
         <b data-figure="chatbot.passed">73</b> passed,
         <b data-figure="chatbot.failed">0</b> failed.
-        <a href="reports/chatbot-eval.html">Read the per-case report →</a>
-      </p>
-
-      <p>
-        Each answer in the conversation above carries a “How this answer is tested” panel:
-        the cases in the dataset that assert that answer's topic, and the assertion each case
-        makes. The panel reads <code>site/chat/coverage.json</code>, which
-        <code>npm run test:chatbot</code> generates from the dataset — a committed copy that
-        no longer matches the dataset fails that run.
+        <a href="reports/chatbot-eval.html">See every case →</a>
       </p>
 
       <div class="cols-2">
         <div>
-          <h3>What the dataset asserts</h3>
+          <h3>What the tests check</h3>
           <ul>
-            <li><strong>Routing.</strong> The reply must come from the expected knowledge-base entry, so a keyword change cannot silently turn a hiring answer into a security answer.</li>
-            <li><strong>Required facts.</strong> Concrete figures such as the 26 pay periods, the 15 probes and the five open risks have to appear, not be approximated.</li>
-            <li><strong>Forbidden content.</strong> No invented salary, no unstated availability date or work-authorization claim, no echoed SSN, no leaked setup text.</li>
-            <li><strong>Citations.</strong> Every substantive answer carries at least one source; refusals cite the contact instead of nothing.</li>
-            <li><strong>Refusal flag and length.</strong> The machine-readable field must agree with the prose, and a rambling answer fails its word budget.</li>
+            <li><strong>The right answer.</strong> Each question must land on the right topic, not a nearby one.</li>
+            <li><strong>The real numbers.</strong> The 26 pay periods, the 15 probes and the five open risks have to appear, not be rounded.</li>
+            <li><strong>Nothing made up.</strong> No invented salary, no leaked private data, no guessing when the answer is not here.</li>
+            <li><strong>A source every time.</strong> Each answer names the page it came from.</li>
           </ul>
           <p>
-            <code>npm run test:chatbot</code> runs the golden dataset against
-            <code>site/chat/engine.js</code> — the exact file the browser loads — and exits
-            non-zero on a single failed case, naming the case and the assertion.
+            Each answer in the chat above carries a “How this answer is tested” panel, so you
+            can open it and read the case that checks it.
           </p>
         </div>
         <div>
           <h3>What it does not prove</h3>
           <div class="caveat">
             <p>
-                        Matching is keyword-based, not semantic: keyword words may appear in any order, and a
-          question nothing matches still refuses, naming the closest published topics. A
-          paraphrase the dataset does not contain can still route to the wrong entry. The dataset
-          was written by the same person who wrote the answers, so it checks consistency and
-          grounding, not whether these are the best answers to give.
+              It matches words, not meaning. A question worded in a new way can still land on
+              the wrong topic. The tests were written by the same person who wrote the answers,
+              so they prove the answers match this site — not that they are the best answers.
             </p>
             <p>
-              A 100% pass rate is evidence about the cases in the file. It is not a claim that
-              the assistant cannot mislead — which is why it refuses instead of guessing when
-              the knowledge base has nothing.
+              A 100% pass rate only says the cases in the file pass. When it does not know, it
+              says so instead of guessing.
             </p>
           </div>
           <ul class="chat-links">
-            <li><a href="reports/chatbot-eval.html">Golden-dataset report</a> — every case, routing, citations and failures.</li>
-            <li><a href="https://github.com/MrWinterhouse/quality-lab/blob/main/tests/chatbot/golden.json">tests/chatbot/golden.json</a> — the dataset itself.</li>
-            <li><a href="https://github.com/MrWinterhouse/quality-lab/blob/main/site/chat/knowledge.json">site/chat/knowledge.json</a> — the closed knowledge base.</li>
-            <li><a href="https://github.com/MrWinterhouse/quality-lab/blob/main/scripts/chatbot-evals.mjs">scripts/chatbot-evals.mjs</a> — the runner and its assertions.</li>
+            <li><a href="reports/chatbot-eval.html">Every case, in detail</a></li>
+            <li><a href="https://github.com/MrWinterhouse/quality-lab/blob/main/tests/chatbot/golden.json">The test cases</a></li>
+            <li><a href="https://github.com/MrWinterhouse/quality-lab/blob/main/site/chat/knowledge.json">The answers it draws from</a></li>
           </ul>
         </div>
       </div>
@@ -167,24 +146,20 @@
         </ul>
       </div>
       <div>
-        <h2>This project</h2>
+        <h2>Elsewhere</h2>
         <ul>
+          <li><a href="index.html">Home page</a></li>
           <li><a href="case-studies/index.html">Four case studies</a></li>
-          <li><a href="case-studies/index.html#evidence">Generated evidence</a></li>
-          <li><a href="https://github.com/MrWinterhouse/quality-lab">Source repository</a></li>
+          <li><a href="https://github.com/MrWinterhouse/quality-lab">Source code</a></li>
         </ul>
       </div>
       <div>
         <h2>Note</h2>
-        <p>
-          Synthetic data only. The assistant answers from a closed knowledge base; it is not
-          a general-purpose model and it is not legal, policy or benefits advice.
-        </p>
+        <p>Fake data only. The assistant is not a general chatbot, and this is not benefits advice.</p>
       </div>
     </div>
     <p class="colophon">
-      Static page, no tracking, no cookies, no third-party requests. The dataset and the
-      evaluation report are regenerated by CI on every push to main.
+      Static page. No tracking, no cookies, no third-party requests.
     </p>
   </div>
 </footer>
