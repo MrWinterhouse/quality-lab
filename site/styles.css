@@ -903,7 +903,7 @@ td.pass {
 
 /* ---------- hero call to action ---------- */
 
-/* ---------- fun: HUD, cursor, ticker ---------- */
+/* ---------- quick facts ---------- */
 
 .hud {
   list-style: none;
@@ -941,59 +941,6 @@ td.pass {
 
 .hud li:nth-child(4) b {
   color: var(--violet);
-}
-
-.cursor {
-  display: inline-block;
-  margin-left: 0.12em;
-  color: var(--teal);
-  animation: blink 1.1s steps(2, start) infinite;
-}
-
-@keyframes blink {
-  to {
-    visibility: hidden;
-  }
-}
-
-.ticker {
-  overflow: hidden;
-  border-top: 4px solid var(--line);
-  border-bottom: 4px solid var(--line);
-  background: var(--paper-2);
-  padding: 0.55rem 0;
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker 32s linear infinite;
-}
-
-.ticker-track span {
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--yellow);
-  white-space: nowrap;
-}
-
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor,
-  .ticker-track {
-    animation: none;
-  }
-
-  .cursor {
-    visibility: visible;
-  }
 }
 
 .hero-cta {
